@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: "Press Start 2P", ui-monospace, monospace;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-arcade-bg: #07080f;
+  --color-arcade-surface: #0e101c;
+  --color-arcade-card: #141729;
+  --color-arcade-border: #232846;
+
+  --color-neon-cyan: #00f0ff;
+  --color-neon-magenta: #ff2e93;
+  --color-neon-lime: #39ff14;
+  --color-neon-amber: #ffb800;
+  --color-neon-purple: #a855f7;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #07080f;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #07080f;
+    color: #e2e8f0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle perspective grid backdrop for arcade hero & pages */
+.arcade-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Authentic toggleable CRT scanlines overlay */
+.crt-scanlines {
+  position: relative;
+}
+.crt-scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.22) 0px,
+    rgba(0, 0, 0, 0.22) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 10;
+}
+
+/* Neon glow utilities */
+.neon-glow-cyan {
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.28), inset 0 0 12px rgba(0, 240, 255, 0.08);
+}
+
+.neon-glow-magenta {
+  box-shadow: 0 0 18px rgba(255, 46, 147, 0.28), inset 0 0 12px rgba(255, 46, 147, 0.08);
+}
+
+.neon-glow-lime {
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.25), inset 0 0 12px rgba(57, 255, 20, 0.08);
+}
+
+.neon-glow-amber {
+  box-shadow: 0 0 18px rgba(255, 184, 0, 0.28), inset 0 0 12px rgba(255, 184, 0, 0.08);
+}
+
+/* Horizontal community ticker marquee */
+@keyframes rv-ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: rv-ticker 38s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Sleek dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090b14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #252b4a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00f0ff80;
+}
