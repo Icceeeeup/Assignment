@@ -663,21 +663,49 @@ export function RetroDataProvider({ children }) {
     };
 
     if (isSupabaseConfigured && supabase) {
-      await supabase.from('messages').insert({
-        channel: msg.channel,
-        user_id: msg.userId,
-        username: msg.username,
-        display_name: msg.displayName,
-        avatar_url: msg.avatarUrl,
-        content: msg.content,
-        is_system: false,
-      });
+      const { data, error } = await supabase
+        .from('messages')
+        .insert({
+          channel: msg.channel,
+          user_id: msg.userId,
+          username: msg.username,
+          display_name: msg.displayName,
+          avatar_url: msg.avatarUrl,
+          content: msg.content,
+          is_system: false,
+        })
+        .select()
+        .single();
+
+      if (error) return { ok: false, error: error.message };
+
+      // Deduplicate by the real DB id so the Realtime INSERT listener won't append a duplicate
+      if (data) {
+        const insertedMsg = {
+          id: data.id,
+          channel: data.channel || channel,
+          userId: data.user_id,
+          username: data.username || user.username,
+          displayName: data.display_name || user.displayName,
+          avatarUrl: data.avatar_url || user.avatarUrl,
+          content: data.content,
+          isSystem: Boolean(data.is_system),
+          createdAt: data.created_at,
+        };
+        setState((prev) => {
+          if (prev.messages.some((m) => m.id === insertedMsg.id)) return prev;
+          return { ...prev, messages: [...prev.messages, insertedMsg] };
+        });
+        return { ok: true, msg: insertedMsg };
+      }
+
+      return { ok: true, msg };
     }
 
-    setState((prev) => ({
-      ...prev,
-      messages: [...prev.messages, msg],
-    }));
+    setState((prev) => {
+      if (prev.messages.some((m) => m.id === msg.id)) return prev;
+      return { ...prev, messages: [...prev.messages, msg] };
+    });
 
     return { ok: true, msg };
   }, []);
