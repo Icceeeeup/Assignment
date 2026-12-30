@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RetroVerse EmulatorJS</title>
+    <style>
+      html,
+      body,
+      #game {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #050712;
+        overflow: hidden;
+        color: #e2e8f0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      #fallback {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        height: 100%;
+        text-align: center;
+        padding: 1.5rem;
+        font-size: 13px;
+        color: #94a3b8;
+      }
+      #fallback strong {
+        color: #00f0ff;
+      }
+      #fallback button {
+        margin-top: 6px;
+        border: 1px solid #00f0ff;
+        background: rgba(0, 240, 255, 0.12);
+        color: #00f0ff;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-family: inherit;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game">
+      <div id="fallback">
+        <strong>Loading ROM...</strong>
+        <span>Preparing EmulatorJS core</span>
+      </div>
+    </div>
+    <script>
+      (async function () {
+        const container = document.getElementById('game');
+        const params = new URLSearchParams(window.location.search);
+        const core = params.get('core') || 'gba';
+        const gameUrl = params.get('url') || '';
+        const gameName = params.get('name') || 'game.gba';
+
+        function showError(title, detail) {
+          container.innerHTML = '';
+          const fallback = document.createElement('div');
+          fallback.id = 'fallback';
+          const heading = document.createElement('strong');
+          heading.textContent = String(title || 'Error');
+          const msg = document.createElement('span');
+          msg.textContent = String(detail || 'Unknown error');
+          const btn = document.createElement('button');
+          btn.textContent = 'Restart Cabinet';
+          btn.addEventListener('click', function () {
+            window.location.reload();
+          });
+          fallback.append(heading, msg, btn);
+          container.appendChild(fallback);
+        }
+
+        window.addEventListener('error', function (e) {
+          console.error('[RetroVerse EmulatorJS] Runtime error:', e.message || e.error);
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          console.error('[RetroVerse EmulatorJS] Unhandled rejection:', e.reason);
+        });
+
+        if (!gameUrl) {
+          showError('No ROM URL', 'No ROM URL was provided.');
+          return;
+        }
+
+        try {
+          // Lightweight HEAD check for non-blob URLs so we don't hold a duplicate 8MB buffer in memory
+          if (!gameUrl.startsWith('blob:')) {
+            const res = await fetch(gameUrl, { method: 'HEAD' });
+            const contentType = res.headers.get('content-type') || '';
+            if (!res.ok) {
+              throw new Error('HTTP ' + res.status + ' while checking ROM: ' + gameUrl);
+            }
+            if (contentType.includes('text/html')) {
+              throw new Error('ROM URL returned HTML instead of a binary ROM file: ' + gameUrl);
+            }
+          }
+
+          container.innerHTML = '';
+
+          window.EJS_player = '#game';
+          window.EJS_core = core;
+          window.EJS_gameName = gameName;
+          window.EJS_gameUrl = gameUrl;
+          window.EJS_color = '#00f0ff';
+          window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+          window.EJS_startOnLoaded = true;
+          window.EJS_threads = false;
+          window.EJS_disableCue = true;
+
+          console.log('[RetroVerse EmulatorJS] Booting:', { core, gameName, gameUrl });
+
+          const script = document.createElement('script');
+          script.src = 'https://cdn.emulatorjs.org/stable/data/loader.js';
+          script.async = false;
+          script.onerror = function () {
+            showError('CDN Error', 'Failed to load EmulatorJS from cdn.emulatorjs.org.');
+          };
+          document.body.appendChild(script);
+        } catch (err) {
+          console.error('[RetroVerse EmulatorJS] Failed to load ROM:', err);
+          showError('Could not load ROM', err.message || err);
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { RetroDataProvider } from './lib/RetroDataContext';
-import { Layout } from './components';
+import { Layout, ErrorBoundary, ToastProvider } from './components';
 import { AuthProvider, ProfilePage } from './features/auth';
 import { HomePage } from './features/catalog';
 import { ArcadeStagePage } from './features/arcade-player';
@@ -12,21 +12,25 @@ import { LeaderboardPage } from './features/leaderboard';
  */
 export default function App() {
   return (
-    <BrowserRouter>
-      <RetroDataProvider>
-        <AuthProvider>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/play/:gameId" element={<ArcadeStagePage />} />
-              <Route path="/leaderboards" element={<LeaderboardPage />} />
-              <Route path="/community" element={<CommunityPage />} />
-              <Route path="/profile/:username" element={<ProfilePage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Route>
-          </Routes>
-        </AuthProvider>
-      </RetroDataProvider>
-    </BrowserRouter>
+    <ErrorBoundary>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
+        <ToastProvider>
+          <RetroDataProvider>
+            <AuthProvider>
+              <Routes>
+                <Route element={<Layout />}>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/play/:gameId" element={<ArcadeStagePage />} />
+                  <Route path="/leaderboards" element={<LeaderboardPage />} />
+                  <Route path="/community" element={<CommunityPage />} />
+                  <Route path="/profile/:username" element={<ProfilePage />} />
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Route>
+              </Routes>
+            </AuthProvider>
+          </RetroDataProvider>
+        </ToastProvider>
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 }

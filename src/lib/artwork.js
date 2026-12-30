@@ -193,6 +193,142 @@ export const GAME_COVERS = {
       <text x="36" y="336" fill="#e9d5ff" font-family="monospace" font-size="27" font-weight="bold" letter-spacing="2">SHADOW PROTOCOL ZERO</text>
     </svg>
   `),
+
+  'metroid-fusion': toDataUri(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#031926"/>
+          <stop offset="55%" stop-color="#061229"/>
+          <stop offset="100%" stop-color="#0b2e3a"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="640" height="360" fill="url(#bg)"/>
+      <circle cx="320" cy="175" r="95" fill="#00f0ff" opacity="0.1"/>
+      <g filter="url(#glow)">
+        <path d="M 248 168 C 248 102 392 102 392 168 L 380 220 L 320 250 L 260 220 Z" fill="#0f2940" stroke="#00f0ff" stroke-width="5"/>
+        <polygon points="270,150 370,150 356,196 320,210 284,196" fill="#39ff14"/>
+        <line x1="274" y1="168" x2="366" y2="168" stroke="#eaffdf" stroke-width="4" opacity="0.7"/>
+        <circle cx="150" cy="120" r="14" fill="#ffb800"/>
+        <circle cx="490" cy="210" r="10" fill="#ff2e93"/>
+      </g>
+      <text x="36" y="38" fill="#00f0ff" font-family="monospace" font-size="16" font-weight="bold" letter-spacing="4">GBA ROM CABINET // 07</text>
+      <text x="36" y="336" fill="#39ff14" font-family="monospace" font-size="30" font-weight="bold" letter-spacing="2">METROID FUSION</text>
+    </svg>
+  `),
+
+  'metal-slug-advance': toDataUri(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1f0d05"/>
+          <stop offset="55%" stop-color="#2b120c"/>
+          <stop offset="100%" stop-color="#111827"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="640" height="360" fill="url(#bg)"/>
+      <g filter="url(#glow)">
+        <rect x="200" y="170" width="210" height="58" rx="14" fill="#475569" stroke="#ffb800" stroke-width="4"/>
+        <rect x="240" y="128" width="120" height="46" rx="10" fill="#64748b" stroke="#ffb800" stroke-width="4"/>
+        <rect x="358" y="142" width="110" height="16" rx="4" fill="#94a3b8"/>
+        <circle cx="482" cy="150" r="18" fill="#ffb800"/>
+        <circle cx="482" cy="150" r="8" fill="#fff"/>
+        <circle cx="226" cy="236" r="24" fill="#1e293b" stroke="#ff2e93" stroke-width="4"/>
+        <circle cx="305" cy="236" r="24" fill="#1e293b" stroke="#ff2e93" stroke-width="4"/>
+        <circle cx="384" cy="236" r="24" fill="#1e293b" stroke="#ff2e93" stroke-width="4"/>
+      </g>
+      <line x1="0" y1="264" x2="640" y2="264" stroke="#ffb800" stroke-width="3" opacity="0.6"/>
+      <text x="36" y="38" fill="#ffb800" font-family="monospace" font-size="16" font-weight="bold" letter-spacing="4">GBA ROM CABINET // 08</text>
+      <text x="36" y="336" fill="#ffb800" font-family="monospace" font-size="28" font-weight="bold" letter-spacing="2">METAL SLUG ADVANCE</text>
+    </svg>
+  `),
+
+  'bloxorz': toDataUri(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0a061d"/>
+          <stop offset="55%" stop-color="#130b2e"/>
+          <stop offset="100%" stop-color="#06212e"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="640" height="360" fill="url(#bg)"/>
+      <g stroke="#00f0ff" stroke-opacity="0.35" stroke-width="2" fill="#101836">
+        <polygon points="180,210 240,180 300,210 240,240"/>
+        <polygon points="240,240 300,210 360,240 300,270"/>
+        <polygon points="300,210 360,180 420,210 360,240"/>
+        <polygon points="360,180 420,150 480,180 420,210"/>
+        <polygon points="360,240 420,210 480,240 420,270" fill="#050712" stroke="#39ff14" stroke-opacity="0.9"/>
+      </g>
+      <g filter="url(#glow)">
+        <polygon points="240,120 278,101 316,120 278,139" fill="#d946ef"/>
+        <polygon points="240,120 278,139 278,225 240,206" fill="#7e22ce"/>
+        <polygon points="278,139 316,120 316,206 278,225" fill="#00f0ff"/>
+      </g>
+      <text x="36" y="38" fill="#a855f7" font-family="monospace" font-size="16" font-weight="bold" letter-spacing="4">GBA ROM CABINET // 09</text>
+      <text x="36" y="336" fill="#00f0ff" font-family="monospace" font-size="30" font-weight="bold" letter-spacing="2">BLOXORZ</text>
+    </svg>
+  `),
+
+  'let-it-recoil': toDataUri(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1a0618"/>
+          <stop offset="55%" stop-color="#120b24"/>
+          <stop offset="100%" stop-color="#051b24"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="640" height="360" fill="url(#bg)"/>
+      <g filter="url(#glow)">
+        <line x1="160" y1="220" x2="310" y2="145" stroke="#ff2e93" stroke-width="5" stroke-dasharray="12 8"/>
+        <line x1="330" y1="138" x2="490" y2="195" stroke="#ffb800" stroke-width="6"/>
+        <circle cx="148" cy="226" r="24" fill="#ff2e93"/>
+        <circle cx="148" cy="226" r="10" fill="#fff"/>
+        <rect x="292" y="122" width="56" height="44" rx="10" fill="#00f0ff" stroke="#fff" stroke-width="3"/>
+        <rect x="336" y="136" width="32" height="14" rx="4" fill="#ffb800"/>
+        <polygon points="492,196 520,178 512,208 532,226 498,220 480,242 478,210 452,202 480,192 482,166" fill="#39ff14"/>
+      </g>
+      <text x="36" y="38" fill="#ff2e93" font-family="monospace" font-size="16" font-weight="bold" letter-spacing="4">GBA HOMEBREW // 10</text>
+      <text x="36" y="336" fill="#ff2e93" font-family="monospace" font-size="30" font-weight="bold" letter-spacing="2">LET IT RECOIL</text>
+    </svg>
+  `),
+
+  'marvel-vs-capcom': toDataUri(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#290418"/>
+          <stop offset="48%" stop-color="#0b0829"/>
+          <stop offset="100%" stop-color="#031b38"/>
+        </linearGradient>
+        <linearGradient id="slash" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ff2e93"/>
+          <stop offset="50%" stop-color="#ffb800"/>
+          <stop offset="100%" stop-color="#00f0ff"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="640" height="360" fill="url(#bg)"/>
+      <polygon points="0,0 350,0 245,360 0,360" fill="#ff2e93" opacity="0.14"/>
+      <polygon points="350,0 640,0 640,360 245,360" fill="#00f0ff" opacity="0.14"/>
+      <g filter="url(#glow)">
+        <line x1="365" y1="20" x2="225" y2="340" stroke="url(#slash)" stroke-width="10"/>
+        <circle cx="170" cy="175" r="68" fill="#1e0924" stroke="#ff2e93" stroke-width="5"/>
+        <polygon points="170,122 192,162 232,168 202,196 208,236 170,214 132,236 138,196 108,168 148,162" fill="#ffb800" opacity="0.9"/>
+        <circle cx="470" cy="175" r="68" fill="#071830" stroke="#00f0ff" stroke-width="5"/>
+        <polygon points="470,124 514,196 426,196" fill="#00f0ff" opacity="0.9"/>
+        <rect x="255" y="138" width="130" height="74" rx="14" fill="#07080f" stroke="#ffb800" stroke-width="4"/>
+        <text x="320" y="191" text-anchor="middle" fill="#ffb800" font-family="monospace" font-size="48" font-weight="bold">VS</text>
+      </g>
+      <text x="36" y="38" fill="#ff2e93" font-family="monospace" font-size="16" font-weight="bold" letter-spacing="4">ARCADE FBNEO // 11</text>
+      <text x="36" y="336" fill="#00f0ff" font-family="monospace" font-size="28" font-weight="bold" letter-spacing="2">MARVEL VS CAPCOM</text>
+    </svg>
+  `),
 };
 
 export const AVATAR_PRESETS = [

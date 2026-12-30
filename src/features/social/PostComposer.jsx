@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Image as ImageIcon, Send, Upload, X } from 'lucide-react';
+import { useToast } from '../../components';
 import { SCREENSHOT_PRESETS } from '../../lib/artwork';
 import { useRetroData } from '../../lib/RetroDataContext';
 import { useAuth } from '../auth';
@@ -14,13 +15,15 @@ const CATEGORIES = ['Showcase', 'High Score', 'Strategy', 'Discussion'];
 export function PostComposer() {
   const { games, addCommunityPost } = useRetroData();
   const { currentUser, openAuthModal } = useAuth();
+  const { toast } = useToast();
 
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [category, setCategory] = useState('Showcase');
-  const [gameId, setGameId] = useState('neon-serpent');
+  const [gameId, setGameId] = useState('');
   const [screenshotUrl, setScreenshotUrl] = useState('');
   const [showPicker, setShowPicker] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const handleFileUpload = (e) => {
     const file = e.target.files?.[0];
@@ -35,25 +38,39 @@ export function PostComposer() {
     reader.readAsDataURL(file);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!currentUser) {
       openAuthModal('login');
       return;
     }
-    if (!title.trim() || !content.trim()) return;
-    addCommunityPost({
-      title,
-      content,
-      category,
-      gameId: gameId || null,
-      screenshotUrl: screenshotUrl || null,
-      user: currentUser,
-    });
-    setTitle('');
-    setContent('');
-    setScreenshotUrl('');
-    setShowPicker(false);
+    if (!title.trim() || !content.trim() || submitting) return;
+    setSubmitting(true);
+    try {
+      const res = await addCommunityPost({
+        title,
+        content,
+        category,
+        gameId: gameId || null,
+        screenshotUrl: screenshotUrl || null,
+        user: currentUser,
+      });
+      if (res?.persistedToDb === false && res?.error) {
+        toast.warning('Saved locally only', res.error);
+        setTitle('');
+        setContent('');
+        setScreenshotUrl('');
+        setShowPicker(false);
+      } else if (res?.ok !== false) {
+        toast.success('Post published!');
+        setTitle('');
+        setContent('');
+        setScreenshotUrl('');
+        setShowPicker(false);
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -164,10 +181,11 @@ export function PostComposer() {
 
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-xl bg-[#00f0ff] px-4 py-2 font-display text-sm font-bold text-[#07080f] transition hover:bg-[#5df7ff]"
+          disabled={submitting}
+          className="inline-flex items-center gap-2 rounded-xl bg-[#00f0ff] px-4 py-2 font-display text-sm font-bold text-[#07080f] transition hover:bg-[#5df7ff] disabled:opacity-60"
         >
           <Send className="h-4 w-4" />
-          Publish Post
+          {submitting ? 'Publishing...' : 'Publish Post'}
         </button>
       </div>
     </form>

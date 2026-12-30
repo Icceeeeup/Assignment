@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { ThumbsUp, MessageSquare, Gamepad2, Sparkles, Radio, Star } from 'lucide-react';
+import { ThumbsUp, MessageSquare, Gamepad2, Sparkles, Radio } from 'lucide-react';
 import { Badge } from '../../components';
 import { useRetroData } from '../../lib/RetroDataContext';
 import { useAuth } from '../auth';
@@ -11,14 +11,14 @@ import { ActivityFeed } from './ActivityFeed';
 
 /**
  * CommunityPage (`/community`) — Social Hub
- * 2-column layout combining user posts & screenshots, global reviews tab,
- * live activity timeline, nested replies, and a sticky Arcade Lounge chat sidebar.
+ * 2-column layout combining user posts & screenshots, live activity timeline,
+ * nested replies, and a sticky Arcade Lounge chat sidebar.
  */
 
-const TABS = ['All Posts', 'Showcase', 'High Score', 'Strategy', 'Reviews', 'Activity Feed'];
+const TABS = ['All Posts', 'Showcase', 'High Score', 'Strategy', 'Activity Feed'];
 
 export function CommunityPage() {
-  const { posts, reviews, games, togglePostLike, addPostComment } = useRetroData();
+  const { posts, games, togglePostLike, addPostComment } = useRetroData();
   const { currentUser, openAuthModal } = useAuth();
   const [activeTab, setActiveTab] = useState('All Posts');
   const [expandedPosts, setExpandedPosts] = useState({});
@@ -68,41 +68,6 @@ export function CommunityPage() {
 
           {activeTab === 'Activity Feed' ? (
             <ActivityFeed variant="list" limit={20} />
-          ) : activeTab === 'Reviews' ? (
-            <div className="space-y-4">
-              {reviews.map((rev) => {
-                const game = games.find((g) => g.id === rev.gameId);
-                return (
-                  <article key={rev.id} className="rounded-2xl border border-[#232846] bg-[#141729] p-5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-3">
-                        <Link to={`/profile/${rev.username}`}>
-                          <img src={rev.avatarUrl} alt={rev.displayName} className="h-9 w-9 rounded-xl object-cover" />
-                        </Link>
-                        <div>
-                          <Link to={`/profile/${rev.username}`} className="font-semibold text-white hover:text-[#00f0ff]">
-                            {rev.displayName}
-                          </Link>
-                          <p className="font-mono text-[11px] text-slate-500">
-                            reviewed{' '}
-                            <Link to={`/play/${rev.gameId}`} className="text-[#ff2e93] hover:underline">
-                              {game?.title || rev.gameId}
-                            </Link>
-                          </p>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-0.5 text-[#ffb800]">
-                        {[1, 2, 3, 4, 5].map((s) => (
-                          <Star key={s} className={`h-4 w-4 ${s <= rev.rating ? 'fill-[#ffb800]' : 'text-slate-700'}`} />
-                        ))}
-                      </div>
-                    </div>
-                    <h4 className="mt-3 font-display text-base font-bold text-white">{rev.title}</h4>
-                    <p className="mt-1 text-sm text-slate-300">{rev.content}</p>
-                  </article>
-                );
-              })}
-            </div>
           ) : (
             <div className="space-y-5">
               {filteredPosts.map((post) => {

@@ -182,15 +182,15 @@ export function Sidebar({ isOpen, onClose }) {
           </div>
         </div>
 
-        {/* Footer: Online Players */}
+        {/* Footer: Registered Members */}
         <div className="border-t border-[#232846] p-3">
           <div className="rounded-xl border border-[#232846] bg-[#141729] p-3">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#39ff14]">
                 <Radio className="h-3.5 w-3.5 animate-pulse" />
-                {users.length} Players
+                {users.length} {users.length === 1 ? 'Player' : 'Players'}
               </span>
-              <span className="font-mono text-[10px] text-slate-500">ONLINE</span>
+              <span className="font-mono text-[10px] text-slate-500">MEMBERS</span>
             </div>
             <div className="mt-2.5 flex -space-x-2">
               {users.slice(0, 5).map((u) => (

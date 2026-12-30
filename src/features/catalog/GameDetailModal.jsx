@@ -10,9 +10,11 @@ import { FavoriteButton } from './FavoriteButton';
  */
 
 export function GameDetailModal({ game, isOpen, onClose }) {
-  const { scores } = useRetroData();
+  const { scores, activePlayersByGame } = useRetroData();
 
   if (!game) return null;
+
+  const playingNow = Number(activePlayersByGame?.[game.id] || 0);
 
   const topScores = scores
     .filter((s) => s.gameId === game.id)
@@ -55,11 +57,17 @@ export function GameDetailModal({ game, isOpen, onClose }) {
             <p className="font-mono text-[10px] text-slate-400">RATING</p>
           </div>
           <div className="rounded-xl border border-[#232846] bg-[#141729] p-3">
-            <Users className="mx-auto h-4 w-4 text-[#00f0ff]" />
-            <p className="mt-1 font-display text-lg font-bold text-white">
-              {Number(game.plays || 0).toLocaleString()}
+            <Users
+              className={`mx-auto h-4 w-4 ${playingNow > 0 ? 'text-[#39ff14]' : 'text-slate-500'}`}
+            />
+            <p
+              className={`mt-1 font-display text-lg font-bold ${
+                playingNow > 0 ? 'text-[#39ff14]' : 'text-white'
+              }`}
+            >
+              {playingNow}
             </p>
-            <p className="font-mono text-[10px] text-slate-400">PLAYS</p>
+            <p className="font-mono text-[10px] text-slate-400">PLAYING NOW</p>
           </div>
           <div className="rounded-xl border border-[#232846] bg-[#141729] p-3">
             <Calendar className="mx-auto h-4 w-4 text-[#39ff14]" />
